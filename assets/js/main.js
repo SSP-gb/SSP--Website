@@ -58,10 +58,9 @@
   if (year) year.textContent = new Date().getFullYear();
 
   // Visit counter (GoatCounter): counts visits and shows the total beside the copyright line.
-  // It stays switched off until your GoatCounter site code is typed between the quotes below
-  // (for https://example.goatcounter.com the code is example). Runs on the live site only.
-  var GOATCOUNTER_CODE = '<script data-goatcounter="https://saltwater-sp.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>';
+  // GOATCOUNTER_CODE is only the short site code (the part before .goatcounter.com), not the
+  // <script> tag GoatCounter shows. Runs on the live site only.
+  var GOATCOUNTER_CODE = 'saltwater-sp';
   var LIVE_HOSTS = ['saltwater-sp.com.au', 'www.saltwater-sp.com.au'];
 
   if (GOATCOUNTER_CODE && LIVE_HOSTS.indexOf(window.location.hostname) !== -1) {
