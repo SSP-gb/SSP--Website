@@ -56,9 +56,11 @@
       "Succession planning",
       "Exit planning",
       "Business valuation",
-      "Business strategy",
+      "Business risk and value assessment",
       "Business process efficiency",
-      "Planning workshop facilitation",
+      "Business strategy and improvement",
+      "Planning day facilitation",
+      "Workshops and coaching for professional practices",
       "Project management",
       "Contract management",
       "Constructability assessment",
@@ -71,14 +73,27 @@
   <!-- v2 additions only. Phil's style.css is unchanged; delete this block to undo. -->
   <style>
     .hero h1 { font-size: clamp(2.2rem, 5vw, 4rem); }
-    .service-list .svc-title { display: block; }
-    .service-list .svc-detail { display: block; font-size: .9em; opacity: .85; margin-top: .15em; font-weight: 400; }
+    /* Expandable service headings (Strategy and Projects panels) */
+    .panels { align-items: start; }
+    .expand-note { font-size: .85rem; font-style: italic; margin: 0 0 .25rem; }
+    .panel-strategy .expand-note { color: #e4edf1; }
+    .service-list li, .panel-strategy .service-list li { padding-top: 0; padding-bottom: 0; }
+    .service-list summary { list-style: none; cursor: pointer; position: relative; padding: .7rem 2.2rem .7rem 0; }
+    .panel-strategy .service-list summary { padding-top: 1.15rem; padding-bottom: 1.15rem; line-height: 1.35; }
+    .service-list summary::-webkit-details-marker { display: none; }
+    .service-list summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 1.7rem; font-weight: 400; line-height: 1; color: var(--navy); }
+    .service-list details[open] summary::after { content: "\2212"; }
+    .panel-strategy .service-list summary::after { color: var(--yellow); }
+    .service-list summary:hover { color: var(--blue); }
+    .panel-strategy .service-list summary:hover { color: var(--yellow); }
+    .service-list .svc-detail { font-size: .95rem; font-weight: 400; margin: -.15rem 0 0; padding: 0 2.2rem .9rem 0; }
+    .panel-strategy .service-list .svc-detail { font-size: 1.05rem; color: #e4edf1; margin-top: -.35rem; padding-bottom: 1.15rem; }
     .panels-cta { text-align: center; margin: 2.5rem 0 1rem; }
     .readiness { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,.25); }
-    .readiness p { margin: 0 0 .75rem; }
-    .readiness .small, .faq .small { font-size: .85em; opacity: .85; }
+    .faq .small { font-size: .85em; opacity: .85; }
     .btn-readiness { display: inline-block; }
     .faq details p + p { margin-top: .6em; }
+    .visit-count { margin-left: .9em; font-size: .8em; opacity: .65; }
   </style>
 </head>
 
@@ -185,38 +200,98 @@
           <article class="panel panel-strategy" aria-label="Strategy">
             <p class="eyebrow">Strategy</p>
             <p class="panel-lead">You come first. We start by understanding what you want from your life, then work out what your business needs to deliver it, and map the path to your next step, whether that is growth, stepping back, handing over or selling.</p>
+            <p class="expand-note">Select a heading to read more</p>
             <ul class="service-list">
-              <li>Succession &amp; Exit Planning</li>
-              <li>Business Strategy</li>
-              <li>Business Valuations</li>
-              <li>Business Process Efficiency</li>
-              <li>Planning Workshop Facilitation</li>
-              <li>Workshops &amp; Coaching for Professional Practices</li>
+              <li>
+                <details>
+                  <summary>Succession &amp; Exit Planning</summary>
+                  <p class="svc-detail">Deciding what comes next for you and your business, and who carries it on. We keep every route open, from a family handover or staff buyout to a sale or planned wind-down, and work alongside your adviser, accountant and lawyer.</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>Business Risk &amp; Value Assessment</summary>
+                  <p class="svc-detail">Start with a free 10-question survey and a short call. If it&rsquo;s a fit for both of us, a full assessment benchmarked against similar businesses shows where you stand, what drives your value and what&rsquo;s holding it back.</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>Business Valuations</summary>
+                  <p class="svc-detail">A realistic view of what your business is worth today, what drives that value and how to lift it. We check and adjust the financials first, so the figure holds up when a buyer or lender looks closely.</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>Business Process Efficiency</summary>
+                  <p class="svc-detail">Documented systems, a capable second tier of management and client relationships shared across your team. The business runs without you at the centre, so you can step back, or finally take that holiday.</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>Business Strategy &amp; Improvement</summary>
+                  <p class="svc-detail">A clear direction for the next stage, turned into a 90-day action plan and practical projects you can track. Ongoing Board of Advice support is there if you want it.</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>Planning Day Facilitation</summary>
+                  <p class="svc-detail">Focused, energising days that align your team on where the business goes next, so the plan is built and backed by the people who will deliver it.</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>Workshops &amp; Coaching for Professional Practices</summary>
+                  <p class="svc-detail">Building next-generation advisers&rsquo; confidence and skills to take on and retain complex clients, so principals can hand over client meetings knowing they&rsquo;re in good hands.</p>
+                </details>
+              </li>
             </ul>
 
-              <div class="readiness">
-              <p><strong>Not sure where to start?</strong> Take our short exit readiness check. It takes about 10 minutes and shows where your business stands today.</p>
-              <a class="btn btn-outline btn-readiness" href="#contact">Check your exit readiness</a>
-              <p class="small">The check is based on research by Bstar. Results are general in nature and are not financial, tax or legal advice.</p>
+            <div class="readiness">
+              <a class="btn btn-outline btn-readiness" href="#contact">Ask about exit readiness</a>
             </div>
           </article>
 
           <article class="panel panel-projects" aria-label="Projects">
             <p class="eyebrow">Projects</p>
             <p class="panel-lead">We give you confidence at every stage of a project. The critical pieces are covered, cost and time stay under control, and quality isn&rsquo;t traded away.</p>
+            <p class="expand-note">Select a heading to read more</p>
             <ul class="service-list">
-              <li><span class="svc-title">Project &amp; Contract Management</span>
-                  <span class="svc-detail">Project management, owner&rsquo;s representative on all phases of civil infrastructure especially project development, contract management and construction phase support </span></li>
-              <li><span class="svc-title">Project Health Checks &amp; Recovery</span>
-                  <span class="svc-detail">Independent reviews at any stage, and getting late or over-budget projects back on track</span></li>
-              <li><span class="svc-title">Tenders</span>
-                  <span class="svc-detail">Tender document preparation (client side) through to evaluation, and submission assistance and review (contractor and consultant side)</span></li>
-              <li><span class="svc-title">Assessment &amp; Value</span>
-                  <span class="svc-detail">Constructability assessment, value management and traffic management analysis</span></li>
-              <li><span class="svc-title">Workflow &amp; Process Efficiency</span>
-                  <span class="svc-detail">Reviews of how work moves through a business or project team, to cut delays, waste and rework</span></li>
-              <li><span class="svc-title">Workshops &amp; Mentoring</span>
-                  <span class="svc-detail">WHS and safety risk workshops, and mentoring and coaching for emerging project managers and early-career engineers</span></li>
+              <li>
+                <details>
+                  <summary>Project &amp; Contract Management</summary>
+                  <p class="svc-detail">Project management, owner&rsquo;s representative on all phases of civil infrastructure especially project development, contract management and construction phase support</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>Project Health Checks &amp; Recovery</summary>
+                  <p class="svc-detail">Independent reviews at any stage, and getting late or over-budget projects back on track</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>Tenders</summary>
+                  <p class="svc-detail">Tender document preparation (client side) through to evaluation, and submission assistance and review (contractor and consultant side)</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>Assessment &amp; Value</summary>
+                  <p class="svc-detail">Constructability assessment, value management and traffic management analysis</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>Workflow &amp; Process Efficiency</summary>
+                  <p class="svc-detail">Reviews of how work moves through a business or project team, to cut delays, waste and rework</p>
+                </details>
+              </li>
+              <li>
+                <details>
+                  <summary>Workshops &amp; Mentoring</summary>
+                  <p class="svc-detail">WHS and safety risk workshops, and mentoring and coaching for emerging project managers and early-career engineers</p>
+                </details>
+              </li>
             </ul>
           </article>
         </div>
@@ -299,10 +374,10 @@
         <h2 class="eyebrow">Disclaimer</h2>
         <p>The information on this website is general in nature and does not take your personal circumstances into account. It is not financial, tax or legal advice. Saltwater Strategy &amp; Projects is not licensed to provide financial advice. Before acting, please speak with a licensed financial adviser, registered tax agent or lawyer.</p>
       </div>
-      <p class="copyright">&copy; <span id="year">2026</span> Saltwater Strategy &amp; Projects</p>
+      <p class="copyright">&copy; <span id="year">2026</span> Saltwater Strategy &amp; Projects<span id="visit-count" class="visit-count" hidden><span class="visually-hidden">Page visits: </span><span id="visit-number"></span></span></p>
     </div>
   </footer>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=20261130"></script>
 </body>
 </html>
