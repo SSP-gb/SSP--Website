@@ -79,6 +79,7 @@
     .hero h1 { font-size: clamp(2.2rem, 5vw, 4rem); }
     /* Expandable service headings (Strategy and Projects panels) */
     .panels { align-items: start; }
+    @media (min-width: 861px) { .panels { grid-template-columns: 1fr 1fr; } }
     .expand-note { font-size: .85rem; font-style: italic; margin: 0 0 .25rem; }
     .panel-strategy .expand-note { color: #e4edf1; }
     .service-list li, .panel-strategy .service-list li { padding-top: 0; padding-bottom: 0; }
@@ -92,6 +93,12 @@
     .panel-strategy .service-list summary:hover { color: var(--yellow); }
     .service-list .svc-detail { font-size: .95rem; font-weight: 400; margin: -.15rem 0 0; padding: 0 2.2rem .9rem 0; }
     .panel-strategy .service-list .svc-detail { font-size: 1.05rem; color: #e4edf1; margin-top: -.35rem; padding-bottom: 1.15rem; }
+    /* Projects text and spacing matched to Strategy */
+    .panel-projects .panel-lead { font-size: 1.15rem; }
+    .panel-projects .service-list li { font-size: 1.3rem; padding-left: 1.9rem; }
+    .panel-projects .service-list li::before { top: 1.75rem; width: 11px; height: 11px; }
+    .panel-projects .service-list summary { padding-top: 1.15rem; padding-bottom: 1.15rem; line-height: 1.35; }
+    .panel-projects .service-list .svc-detail { font-size: 1.05rem; margin-top: -.35rem; padding-bottom: 1.15rem; }
     .panels-cta { text-align: center; margin: 2.5rem 0 1rem; }
     .readiness { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,.25); }
     .faq .small { font-size: .85em; opacity: .85; }
@@ -394,6 +401,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=20261130"></script>
+  <script src="assets/js/main.js?v=20261130b"></script>
 </body>
 </html>
