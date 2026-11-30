@@ -1,4 +1,4 @@
-/* Saltwater Strategy & Projects: tiny helper script (menu, active link, year). No tracking, no libraries. */
+/* Saltwater Strategy & Projects: tiny helper script (menu, active link, year, visit counter). No cookies. */
 (function () {
   'use strict';
 
@@ -56,4 +56,37 @@
   // Keep the copyright year current
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
+
+  // Visit counter (GoatCounter): counts visits and shows the total beside the copyright line.
+  // It stays switched off until your GoatCounter site code is typed between the quotes below
+  // (for https://example.goatcounter.com the code is example). Runs on the live site only.
+  var GOATCOUNTER_CODE = '<script data-goatcounter="https://saltwater-sp.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>';
+  var LIVE_HOSTS = ['saltwater-sp.com.au', 'www.saltwater-sp.com.au'];
+
+  if (GOATCOUNTER_CODE && LIVE_HOSTS.indexOf(window.location.hostname) !== -1) {
+    var base = 'https://' + GOATCOUNTER_CODE + '.goatcounter.com';
+
+    // Record this visit
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://gc.zgo.at/count.js';
+    script.setAttribute('data-goatcounter', base + '/count');
+    document.body.appendChild(script);
+
+    // Show the site total. The number stays hidden if it cannot be fetched.
+    var box = document.getElementById('visit-count');
+    var number = document.getElementById('visit-number');
+    if (box && number && window.fetch) {
+      fetch(base + '/counter/TOTAL.json')
+        .then(function (response) { return response.ok ? response.json() : null; })
+        .then(function (data) {
+          var digits = data ? String(data.count).replace(/\D/g, '') : '';
+          if (!digits) return;
+          number.textContent = Number(digits).toLocaleString('en-AU');
+          box.hidden = false;
+        })
+        .catch(function () { /* blocked or offline: leave hidden */ });
+    }
+  }
 })();
